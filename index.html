@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f2ea" />
+  <title>Pihu — Personal Agent</title>
+  <meta name="description" content="Pihu local-first personal agent." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="side-top">
+        <div class="brand-row">
+          <div class="avatar">P</div>
+          <div>
+            <div class="brand">Pihu</div>
+            <div class="brand-sub">Groq + local intelligence</div>
+          </div>
+        </div>
+        <button id="newChatBtn" class="new-chat">＋ New chat</button>
+      </div>
+
+      <div class="side-section">
+        <div class="side-label">WORKSPACE</div>
+        <button class="side-item active"><span>◔</span> Conversation</button>
+        <button id="workspaceBtn" class="side-item"><span>⌘</span> Current project</button>
+        <button id="statusBtn" class="side-item"><span>◌</span> Device status</button>
+      </div>
+
+      <div class="side-section knowledge-section">
+        <div class="side-label">KNOWLEDGE</div>
+        <div class="side-card">
+          <div class="side-card-head"><span>Books</span><button id="reindexBtn" title="Re-index books">↻</button></div>
+          <div id="booksList" class="mini-list"><div class="empty">Loading…</div></div>
+        </div>
+        <div class="side-card">
+          <div class="side-card-head"><span>Web memory</span></div>
+          <div id="webMemoryList" class="mini-list"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+
+      <div class="side-footer">
+        <div class="local-badge"><span class="status-dot"></span><span><b>Hybrid intelligence</b><small>Groq + local learning on Botkeep</small></span></div>
+        <button id="themeBtn" class="theme-btn" title="Toggle theme">☼</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="tiny-title">PIHU</div>
+          <div class="top-title">Pihu AI assistant</div>
+        </div>
+        <div class="top-actions">
+          <div class="status-pill offline"><span class="status-dot"></span><span>Offline</span></div>
+        </div>
+      </header>
+
+      <section id="messages" class="conversation" aria-live="polite"></section>
+
+      <section id="welcome" class="welcome">
+        <div class="welcome-mark">P</div>
+        <h1>What can I help with?</h1>
+        <p>Talk naturally in English, Hinglish, Hindi, or mixed languages. Pihu keeps local conversation and project context.</p>
+        <div class="prompt-grid">
+          <button data-prompt="build a responsive portfolio website with a contact form">Build a website</button>
+          <button data-prompt="meri memory mein save karo ki mera favorite language Python hai">Save a memory</button>
+          <button data-prompt="explain respiration simply">Explain something</button>
+          <button data-prompt="create a Python notes API with SQLite">Create code</button>
+          <button data-prompt="generate an image of a futuristic city at sunset">Generate an image</button>
+          <button data-prompt="calculate 17.5% of 840">Calculate</button>
+        </div>
+      </section>
+
+      <div class="composer-wrap">
+        <form id="chatForm" class="composer">
+          <textarea id="input" rows="1" placeholder="Message Pihu…" autocomplete="off"></textarea>
+          <div class="composer-bottom">
+            <div class="composer-hint">Enter to send · Shift+Enter for a new line</div>
+            <button id="sendBtn" class="send-btn" type="submit" aria-label="Send">↑</button>
+          </div>
+        </form>
+      </div>
+      <div class="privacy-note">Pihu is connected to your private backend. External services are optional and only used by explicitly enabled tools such as web search.</div>
+    </main>
+
+    <aside id="projectPanel" class="right-panel hidden">
+      <div class="panel-header">
+        <div><div class="side-label">PROJECT</div><h2>Current workspace</h2></div>
+        <button id="closeProject" class="icon-btn">×</button>
+      </div>
+      <div id="projectContent" class="project-content"><div class="empty">No project yet.</div></div>
+    </aside>
+  </div>
+
+  <div id="statusModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="panel-header">
+        <div><div class="side-label">DEVICE</div><h2>Local status</h2></div>
+        <button id="closeModal" class="icon-btn">×</button>
+      </div>
+      <div id="statusContent" class="status-content">Loading…</div>
+    </div>
+  </div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
